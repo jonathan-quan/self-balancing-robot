@@ -1,0 +1,20 @@
+# ESP-IDF build output and generated configuration
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+firmware/dependencies.lock
+
+# Host test binaries
+firmware/test/host/build/
+
+# Editor / OS
+.vscode/
+*.swp
+Thumbs.db
+.DS_Store
+
+# Never commit credentials
+.env
+*.pem
+*.key

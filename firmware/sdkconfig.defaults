@@ -1,0 +1,16 @@
+# Target: ESP32-C3 (SuperMini).
+CONFIG_IDF_TARGET="esp32c3"
+
+# Console on the chip's native USB port (GPIO 18/19), which is the only USB
+# connection on a C3 SuperMini. For boards with a USB-UART bridge on UART0
+# see config_examples/sdkconfig.uart0_console.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# 1 ms RTOS tick so millisecond I2C timeouts and console delays are exact.
+CONFIG_FREERTOS_HZ=1000
+
+# The C3 has no FPU; the control loop is software floating point.
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# After a crash, reboot into the normal motors-off startup state.
+CONFIG_ESP_SYSTEM_PANIC_PRINT_REBOOT=y

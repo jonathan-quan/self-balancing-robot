@@ -1,0 +1,11 @@
+# EXAMPLE sdkconfig overlay: serial console on UART0 (GPIO 20 RX / GPIO 21 TX)
+# instead of the native USB port. Use it for ESP32-C3 boards that have a
+# USB-to-UART bridge chip (ESP32-C3-DevKitM-1, DevKitC-02), not the SuperMini.
+#
+#   del sdkconfig        (or: rm sdkconfig)
+#   idf.py -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;config_examples/sdkconfig.uart0_console" build
+#
+# Later files win, so this replaces CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG from
+# sdkconfig.defaults. Do not assign GPIO 20/21 in bb_config.h with this overlay.
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
